@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>铜锣山矿山公园 · 多源生态监测平台</title>
+<style>
+:root{
+  --navy:#0a1e33;--navy2:#103252;--ink:#13233a;--muted:#6d7d92;
+  --primary:#0b5c9e;--primary-d:#084a7c;--primary-l:#e8f1fa;--accent:#c99545;
+  --bg:#f2f5f9;--card:#fff;--line:#e2e8f0;
+  --blue:#1c64b0;--indigo:#5b5bd6;--cyan:#0e8aa8;--amber:#b97a1a;--rose:#c94a45;--slate:#4a5d75;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.62 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.shell{display:flex;min-height:100vh}
+
+/* ---------- 侧边栏 ---------- */
+.sidebar{width:232px;flex:none;background:linear-gradient(180deg,#071726 0%,#0b2740 52%,#0e3857 100%);color:#d5e4f2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:18px 12px 14px;z-index:30}
+.sb-logo{padding:2px 6px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo img{width:100%;display:block}
+.sb-name{font-size:12px;color:#8fb2cf;letter-spacing:1.2px;padding:12px 10px 4px}
+.nav{margin-top:8px;flex:1;overflow:auto}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#bfd5e8;font-size:14px;margin-bottom:3px;transition:.15s}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.on{background:linear-gradient(90deg,rgba(77,163,255,.26),rgba(77,163,255,.04));color:#fff;box-shadow:inset 3px 0 0 #4da3ff}
+.nav .ic{width:18px;height:18px;flex:none}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.sb-foot{font-size:11.5px;color:#7fa1bd;border-top:1px solid rgba(255,255,255,.1);padding:10px 10px 0;line-height:1.75}
+.sb-foot b{color:#cfe2f3;font-weight:600}
+
+/* ---------- 主区 ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb b{color:var(--ink);font-weight:600}
+.top-actions{display:flex;gap:8px;align-items:center}
+.view{padding:22px 26px 48px;max-width:1500px;width:100%}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-d);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff}
+.seg button:hover:not(.on){color:var(--primary)}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(13,35,64,.04),0 10px 26px -18px rgba(13,35,64,.16)}
+.card h2{font-size:15.5px;margin-bottom:4px;letter-spacing:.2px}
+.card .sub{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.vhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vhead h1{font-size:22px;letter-spacing:.3px}
+.vhead .desc{font-size:13px;color:var(--muted);width:100%;margin-top:-2px}
+
+/* ---------- 首页 hero ---------- */
+.hero{position:relative;border-radius:20px;padding:28px 30px;color:#eaf3fb;overflow:hidden;background:
+  radial-gradient(900px 320px at 88% -30%,rgba(77,163,255,.42),transparent 62%),
+  radial-gradient(700px 300px at 6% 130%,rgba(56,120,190,.4),transparent 60%),
+  linear-gradient(118deg,#081f36 0%,#0c3355 52%,#0f4a74 100%)}
+.hero h1{font-size:27px;letter-spacing:.6px}
+.hero p{color:#a9c6df;font-size:13px;margin-top:6px;max-width:900px}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12.5px;color:#dbeaf8}
+.hero .logo-bg{position:absolute;right:26px;top:50%;transform:translateY(-50%);opacity:.14;width:300px;pointer-events:none}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 1px 2px rgba(13,35,64,.04);transition:.15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(13,35,64,.18)}
+.kpi .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.kpi .ico .ic{width:21px;height:21px}
+.kpi .lbl{font-size:12px;color:var(--muted);line-height:1.35}
+.kpi .val{font-size:23px;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.3px}
+.kpi .val small{font-size:12px;color:var(--muted);font-weight:400;margin-left:2px;letter-spacing:0}
+.bg-blue{background:#e1effc;color:#1668c4}
+.bg-indigo{background:#e8e9fd;color:#5b5bd6}
+.bg-cyan{background:#dff3f8;color:#0e8aa8}
+.bg-amber{background:#fdf1dd;color:#b97a1a}
+.bg-rose{background:#fde8e6;color:#c94a45}
+.bg-slate{background:#e9eef5;color:#4a5d75}
+
+.chart{width:100%;height:auto;display:block}
+.ax{font-size:11px;fill:#8595a8}
+.nodata{padding:36px;text-align:center;color:var(--muted);font-size:13px;background:#f7fafc;border-radius:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* 覆盖时间轴 */
+.cov{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.cov-row{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;font-size:12.5px;color:#3d5069}
+.cov-track{position:relative;height:16px;background:#eef2f7;border-radius:5px;overflow:hidden}
+.cov-bar{position:absolute;top:2px;height:12px;border-radius:4px;opacity:.92}
+.cov-axis{display:grid;grid-template-columns:86px 1fr;font-size:11px;color:var(--muted);margin-top:6px}
+.cov-axis div:last-child{display:flex;justify-content:space-between}
+
+/* 融合层 */
+.layers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fbfcfe;cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--primary);box-shadow:0 8px 20px -10px rgba(11,92,158,.25)}
+.layer .t{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.layer .t .ic{width:17px;height:17px}
+.layer .d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* 物候影像 */
+.photo-layout{display:grid;grid-template-columns:1.62fr 1fr;gap:16px}
+figure{margin:0;background:#0c2238;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+figure img{width:100%;display:block}
+figure svg.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure .cap{position:absolute;bottom:10px;left:10px;background:rgba(7,22,38,.82);color:#e8f1fa;padding:4px 11px;border-radius:6px;font-size:12.5px}
+.slider{width:100%;accent-color:var(--primary);margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rail{display:flex;gap:8px;overflow:auto;margin-top:10px;padding-bottom:4px}
+.rail button{flex:none;padding:3px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:11px;color:var(--muted)}
+.rail button.on{border:2px solid var(--primary);color:var(--primary)}
+.rail img{display:block;width:92px;border-radius:5px}
+#compare{display:none;margin-top:10px;font-size:12.5px;color:var(--muted)}
+#compare img{width:100%;border-radius:10px;margin-top:6px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.cells div{background:#f5f8fc;border-radius:9px;padding:10px 12px;border-left:3px solid #d3e2f0}
+.cells div.real{background:#eff6fc;border-left-color:#2f7fc4}
+.cells div.sim{background:#fbf6ee;border-left-color:#c99545}
+.cells small{font-size:11.5px;color:var(--muted);display:block}
+.cells b{font-size:18px;font-weight:700}
+.cells b small{display:inline;font-size:11px;font-weight:400}
+.bigval{font-size:34px;font-weight:700;color:var(--primary);line-height:1.15;letter-spacing:-.5px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#51657c}
+.tag.real{background:#e3f0fb;color:#0b5c9e}
+.tag.warn{background:#fde4e4;color:#9c2f2f}
+.tag.blue{background:#e3f0fb;color:#0b5c9e}
+hr.sep{border:0;border-top:1px solid #e8eef4;margin:14px 0}
+
+/* 表格 */
+table.tb{border-collapse:collapse;width:100%;font-size:12.5px}
+.tb th,.tb td{border-bottom:1px solid #e9eff5;padding:7px 8px;text-align:left;white-space:nowrap}
+.tb th{color:var(--muted);font-weight:600;background:#f8fafc;position:sticky;top:0}
+.tb tr:hover td{background:#f5f9fd}
+.tb .sig{color:var(--rose);font-weight:700}
+.tbwrap{max-height:320px;overflow:auto;border:1px solid #e9eff5;border-radius:10px;margin-top:8px}
+
+/* 本底 */
+.attr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.attr div{background:#f5f8fc;border-radius:8px;padding:8px 10px}
+.attr small{display:block;font-size:11px;color:var(--muted)}
+.attr b{font-size:15px}
+.texbar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:8px;font-size:11px;color:#fff;line-height:22px;text-align:center}
+.texbar i{display:block;font-style:normal}
+.clcd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.clcd .step{background:#f5f8fc;border-radius:9px;padding:8px 12px;font-size:12.5px;text-align:center}
+.clcd .step b{display:block;font-size:15px}
+.clcd .arrow{color:var(--muted)}
+
+/* 下载 */
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.dl a{display:block;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fbfcfe;transition:.15s}
+.dl a:hover{border-color:var(--primary);background:#f3f8fd}
+.dl b{display:block;font-size:13px;color:var(--ink)}
+.dl small{font-size:11.5px;color:var(--muted)}
+
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,1fr)}.dl{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:8px 10px;gap:8px;overflow-x:auto}
+  .sb-logo{width:150px;border:0;padding:0}
+  .sb-name,.sb-foot{display:none}
+  .nav{display:flex;gap:4px;margin:0;overflow:visible}
+  .nav a{white-space:nowrap;padding:7px 10px;margin:0}
+  .photo-layout,.g2,.g3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .view{padding:14px}
+}
+/* 平铺模式 */
+.flat-wrap{padding:18px 26px 48px;max-width:1500px;width:100%;overflow-x:hidden}
+.flat-bar{position:sticky;top:56px;z-index:18;display:flex;gap:6px;flex-wrap:wrap;padding:10px 26px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.flat-bar a{padding:5px 12px;border-radius:999px;font-size:12.5px;color:var(--muted);background:#f2f6fb;border:1px solid transparent;transition:.15s}
+.flat-bar a:hover{color:var(--primary);border-color:var(--primary)}
+.flat-sec{margin-bottom:32px;scroll-margin-top:120px}
+.flat-sec .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.flat-sec .sec-h h2{font-size:18px}
+.flat-sec .sec-h .go{margin-left:auto;font-size:12.5px;color:var(--primary)}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:.15s;box-shadow:0 1px 2px rgba(13,35,64,.04)}
+.mod-card:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 12px 26px -12px rgba(11,92,158,.25)}
+.mod-card .mh{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin-bottom:8px}
+.mod-card .mh .ic{width:19px;height:19px;color:var(--primary)}
+.mod-card .mv{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.mod-card .mv small{font-size:12px;color:var(--muted);font-weight:400;margin-left:3px}
+.mod-card .md{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+#modeSeg button{padding:5px 11px;font-size:12.5px}
+@media(max-width:980px){.mod-grid{grid-template-columns:1fr 1fr}.flat-wrap{padding:12px 14px 32px}.flat-bar{padding:8px 14px}}
+@media(max-width:600px){.mod-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sb-logo"><img src="assets/logo_white.png" alt="重庆地质矿产研究院"></div>
+    <div class="sb-name">铜锣山矿山公园 · 多源生态监测</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sb-foot">
+      站点　<b>29.7232°N, 106.6034°E</b><br>
+      数据　<b>2024-11-23 → 2026-11-11</b><br>
+      版本　v3 · 多源融合版
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb"></div>
+      <div class="top-actions">
+        <div class="seg" id="modeSeg" title="切换浏览方式"><button data-m="page" class="on">分页</button><button data-m="flat">平铺</button></div>
+        <a class="btn ghost" href="五月联调.html">五月模型联调 ↗</a>
+        <a class="btn ghost" href="铜锣山_多源监测_日表_v3.csv" download>下载日表 ↓</a>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="beike.js"></script>
+<script src="analysis.js"></script>
+<script>
+/* ============================================================
+   基础工具
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const fmt=(v,n=2)=>v==null||v===''||isNaN(+v)?'—':(+v).toFixed(n);
+const num=v=>v==null||v===''||isNaN(+v)?null:+v;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const ICON={
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h5v-6h4v6h5v-9"/>',
+ photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/>',
+ spectrum:'<path d="M3 17c3-9 6-9 9 0s6 9 9 0"/><path d="M3 7h18"/>',
+ flux:'<path d="M3 12h4l2-7 4 14 2-7h6"/>',
+ rain:'<path d="M6 15a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 15H6z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+ download:'<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',
+ leaf:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-5 7-8 11-10"/>'
+};
+const ic=(n)=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICON[n]||'')+'</svg>';
+
+/* ============================================================
+   图表（纯 SVG，无外部依赖）
+   ============================================================ */
+function lineSvg(labels, vals, o={}){
+  const W=o.w||980,H=o.h||230,pl=46,pr=16,pt=14,pb=26;
+  const v=vals.map(x=>x==null||x===''||isNaN(+x)?null:+x);
+  const fin=v.filter(x=>x!=null);
+  if(!fin.length)return '<div class="nodata">'+(o.empty||'该指标暂无数据')+'</div>';
+  let lo=Math.min(...fin),hi=Math.max(...fin);
+  if(o.zero)lo=Math.min(0,lo);
+  if(o.min!=null)lo=o.min;if(o.max!=null)hi=o.max;
+  if(hi===lo)hi=lo+Math.max(1,Math.abs(lo)*0.2);
+  const pad=(hi-lo)*0.1;lo-=pad;hi+=pad;
+  const n=v.length;
+  let X;
+  if(o.time){
+    const t=labels.map(d=>+new Date(d));const t0=t[0],t1=t[n-1]||t0+1;
+    X=i=>pl+(t[i]-t0)/((t1-t0)||1)*(W-pl-pr);
+  }else X=i=>pl+(n<=1?0:i*(W-pl-pr)/(n-1));
+  const Y=x=>pt+(hi-x)/(hi-lo)*(H-pt-pb);
+  let g='';
+  for(let k=0;k<=4;k++){
+    const yv=lo+(hi-lo)*k/4,y=Y(yv);
+    g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#e4ece8"/>';
+    g+='<text class="ax" x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(yv,o.dp??2)+'</text>';
+  }
+  let lab='';
+  if(o.time){
+    const t=labels.map(d=>+new Date(d));const t0=t[0],t1=t[n-1];
+    const cnt=Math.min(7,Math.max(2,Math.round((t1-t0)/86400000/130)));
+    let lastX=-999;
+    for(let k=0;k<=cnt;k++){
+      const tt=t0+(t1-t0)*k/cnt;
+      let i=0;while(i<n&&t[i]<tt)i++;
+      if(i>=n)i=n-1;
+      const xx=Math.max(pl+20,Math.min(W-pr-20,X(i)));
+      if(xx-lastX<58)continue;
+      lab+='<text class="ax" x="'+xx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i].slice(0,7)+'</text>';
+      lastX=xx;
+    }
+  }else{
+    const step=Math.max(1,Math.ceil(n/8));
+    for(let i=0;i<n;i+=step)lab+='<text class="ax" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i]+'</text>';
+  }
+  let d='',pen=false;
+  for(let i=0;i<n;i++){
+    if(v[i]==null){pen=false;continue;}
+    const br=o.breaks&&o.breaks[i];
+    const px=X(i).toFixed(1),py=Y(v[i]).toFixed(1);
+    if(!pen||br){d+='M'+px+','+py;pen=true;}else d+='L'+px+','+py;
+  }
+  let mk='';
+  if(o.marks)o.marks.forEach(i=>{if(v[i]!=null)mk+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v[i]).toFixed(1)+'" r="3.2" fill="#d9534f" stroke="#fff" stroke-width="1"/>';});
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+lab+'<path d="'+d+'" fill="none" stroke="'+(o.color||'#1c64b0')+'" stroke-width="'+(o.sw||2)+'" stroke-linejoin="round" stroke-linecap="round"/>'+mk+'</svg>';
+}
+
+// 多序列共轴折线（日值细线 + 均线粗线叠在同一坐标系）
+function multiLineSvg(labels, series, o={}){
+  const W=o.w||980,H=o.h||230,pl=46,pr=16,pt=14,pb=26;
+  const vs=series.map(s=>s.vals.map(x=>x==null||x===''||isNaN(+x)?null:+x));
+  const fin=vs.flat().filter(x=>x!=null);
+  if(!fin.length)return '<div class="nodata">'+(o.empty||'该指标暂无数据')+'</div>';
+  let lo=Math.min(...fin),hi=Math.max(...fin);
+  if(o.zero)lo=Math.min(0,lo);
+  if(o.min!=null)lo=o.min;if(o.max!=null)hi=o.max;
+  if(hi===lo)hi=lo+Math.max(1,Math.abs(lo)*0.2);
+  const pad=(hi-lo)*0.1;lo-=pad;hi+=pad;
+  const n=labels.length;
+  let X;
+  if(o.time){const t=labels.map(d=>+new Date(d));const t0=t[0],t1=t[n-1]||t0+1;X=i=>pl+(t[i]-t0)/((t1-t0)||1)*(W-pl-pr);}
+  else X=i=>pl+(n<=1?0:i*(W-pl-pr)/(n-1));
+  const Y=x=>pt+(hi-x)/(hi-lo)*(H-pt-pb);
+  let g='';
+  for(let k=0;k<=4;k++){
+    const yv=lo+(hi-lo)*k/4,y=Y(yv);
+    g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#e4ece8"/>';
+    g+='<text class="ax" x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(yv,o.dp??2)+'</text>';
+  }
+  let lab='';
+  if(o.time){
+    const t=labels.map(d=>+new Date(d));const t0=t[0],t1=t[n-1];
+    const cnt=Math.min(7,Math.max(2,Math.round((t1-t0)/86400000/130)));
+    let lastX=-999;
+    for(let k=0;k<=cnt;k++){
+      const tt=t0+(t1-t0)*k/cnt;
+      let i=0;while(i<n&&t[i]<tt)i++;
+      if(i>=n)i=n-1;
+      const xx=Math.max(pl+20,Math.min(W-pr-20,X(i)));
+      if(xx-lastX<58)continue;
+      lab+='<text class="ax" x="'+xx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i].slice(0,7)+'</text>';
+      lastX=xx;
+    }
+  }else{
+    const step=Math.max(1,Math.ceil(n/8));
+    for(let i=0;i<n;i+=step)lab+='<text class="ax" x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i]+'</text>';
+  }
+  let paths='';
+  series.forEach((s,si)=>{
+    const v=vs[si];let d='',pen=false;
+    for(let i=0;i<n;i++){
+      if(v[i]==null){pen=false;continue;}
+      const px=X(i).toFixed(1),py=Y(v[i]).toFixed(1);
+      d+=(!pen?'M':'L')+px+','+py;pen=true;
+    }
+    paths+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.sw||1.5)+'" opacity="'+(s.opacity??1)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+lab+paths+'</svg>';
+}
+
+function barsSvg(labels, vals, o={}){
+  const W=o.w||980,H=o.h||220,pl=46,pr=16,pt=16,pb=30;
+  const v=vals.map(x=>x==null||isNaN(+x)?null:+x);
+  const fin=v.filter(x=>x!=null);
+  if(!fin.length)return '<div class="nodata">暂无数据</div>';
+  let hi=Math.max(...fin,0),lo=Math.min(0,Math.min(...fin));
+  if(hi===lo)hi=lo+1;
+  const pad=(hi-lo)*0.12;hi+=pad;if(lo<0)lo-=pad;
+  const n=v.length,bw=(W-pl-pr)/n*0.62;
+  const Y=x=>pt+(hi-x)/(hi-lo)*(H-pt-pb);
+  let g='';
+  for(let k=0;k<=4;k++){
+    const yv=lo+(hi-lo)*k/4,y=Y(yv);
+    g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#e4ece8"/>';
+    g+='<text class="ax" x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(yv,o.dp??1)+'</text>';
+  }
+  let bars='',lab='';
+  for(let i=0;i<n;i++){
+    const cx=pl+(i+0.5)*(W-pl-pr)/n;
+    const x0=cx-bw/2;
+    if(v[i]!=null){
+      const y0=Y(Math.max(0,v[i])),y1=Y(Math.min(0,v[i]));
+      bars+='<rect x="'+x0.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,y1-y0).toFixed(1)+'" rx="2" fill="'+(o.color||'#1c64b0')+'" opacity="'+(o.op||.88)+'"/>';
+    }
+    if(n<=14||i%Math.ceil(n/10)===0)lab+='<text class="ax" x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+labels[i]+'</text>';
+  }
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+bars+lab+'</svg>';
+}
+
+function groupBars(labels, series, o={}){
+  const W=o.w||980,H=o.h||230,pl=46,pr=16,pt=18,pb=32;
+  let hi=0;
+  series.forEach(s=>s.vals.forEach(x=>{if(x!=null)hi=Math.max(hi,+x);}));
+  if(hi<=0)hi=1;
+  hi*=1.15;
+  const Y=x=>pt+(hi-x)/hi*(H-pt-pb);
+  const n=labels.length,m=series.length,bw=(W-pl-pr)/n*0.72/m;
+  let g='';
+  for(let k=0;k<=4;k++){
+    const yv=hi*k/4,y=Y(yv);
+    g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#e4ece8"/>';
+    g+='<text class="ax" x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(yv,o.dp??1)+'</text>';
+  }
+  let bars='',lab='';
+  for(let i=0;i<n;i++){
+    const cx=pl+(i+0.5)*(W-pl-pr)/n;
+    series.forEach((s,j)=>{
+      const v=s.vals[i];
+      if(v==null)return;
+      const x=cx-(m*bw)/2+j*bw;
+      const y=Y(v);
+      bars+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-1).toFixed(1)+'" height="'+Math.max(1,(H-pb)-y).toFixed(1)+'" rx="2" fill="'+s.color+'" opacity=".9"/>';
+    });
+    lab+='<text class="ax" x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+labels[i]+'</text>';
+  }
+  const leg='<div class="legend">'+series.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.name+'</span>').join('')+'</div>';
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+bars+lab+'</svg>'+leg;
+}
+
+function scatterSvg(pts, o={}){
+  const W=o.w||980,H=o.h||300,pl=54,pr=18,pt=16,pb=40;
+  if(!pts.length)return '<div class="nodata">暂无数据</div>';
+  let xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  let x0=o.xmin!=null?o.xmin:Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const xp=(x1-x0)*0.08||1,yp=(y1-y0)*0.1||.1;x0-=xp;x1+=xp;y0-=yp;y1+=yp;
+  const X=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr);
+  const Y=y=>pt+(y1-y)/(y1-y0)*(H-pt-pb);
+  let g='';
+  for(let k=0;k<=4;k++){
+    const yv=y0+(y1-y0)*k/4,y=Y(yv);
+    g+='<line x1="'+pl+'" y1="'+y.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y.toFixed(1)+'" stroke="#e4ece8"/>';
+    g+='<text class="ax" x="'+(pl-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(yv,3)+'</text>';
+    const xv=x0+(x1-x0)*k/4,x=X(xv);
+    g+='<text class="ax" x="'+x.toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle">'+fmt(xv,0)+'</text>';
+  }
+  g+='<line x1="'+pl+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+Y(0).toFixed(1)+'" stroke="#9db5ad" stroke-dasharray="4 3"/>';
+  let dots='';
+  pts.forEach(p=>{dots+='<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="3" fill="'+(o.color||'#1c64b0')+'" opacity=".55"/>';});
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'">'+g+dots+'<text class="ax" x="'+(W/2)+'" y="'+(H-2)+'" text-anchor="middle">'+(o.xlab||'')+'</text></svg>';
+}
+
+/* ============================================================
+   路由
+   ============================================================ */
+const ROUTES=[
+ {id:'home',   name:'总览首页', icon:'home'},
+ {id:'photo',  name:'物候影像', icon:'photo'},
+ {id:'spectrum',name:'多光谱指数', icon:'spectrum'},
+ {id:'flux',   name:'实测通量', icon:'flux'},
+ {id:'rain',   name:'降雨分析', icon:'rain'},
+ {id:'base',   name:'多源本底', icon:'layers'},
+ {id:'download',name:'数据下载', icon:'download'}
+];
+const S={pos:'下',bound:'A',layer:'obs',i:0,show:false,
+         specPos:'下',specMetric:'NDVI',
+         fluxBound:'A',fluxMetric:'rain_mm',
+         rainBound:'A',
+         mode:localStorage.getItem('tl_mode')||'page'};
+let navHist=[];
+const idxOf=d=>data.findIndex(x=>x.date===d);
+S.i=Math.max(0,idxOf('2025-05-16'));
+
+$('#nav').innerHTML=ROUTES.map(r=>'<a href="#/'+r.id+'" data-r="'+r.id+'">'+ic(r.icon)+'<span>'+r.name+'</span></a>').join('');
+
+function curRoute(){const h=(location.hash||'#/home').replace('#/','');return ROUTES.some(r=>r.id===h)?h:'home';}
+
+/* ============================================================
+   平铺全览模式：所有核心数据一页铺开 + 顶部锚点
+   ============================================================ */
+function renderFlat(v){
+  const st=BEIKE.stats,bk=BEIKE;
+  const dates=data.map(d=>d.date);
+  const num=x=>x==null||x===''?null:+x;
+  const ndvD=data.map(d=>num(d['下_NDVI'])), ndvU=data.map(d=>num(d['上_NDVI']));
+  const ndvDm=data.map(d=>num(d['下_NDVI_ma15'])), ndvUm=data.map(d=>num(d['上_NDVI_ma15']));
+  const nee=data.map(d=>num(d['cf_NEE']));
+  const gpp=data.map(d=>num(d['cf_GPP']));
+  const reco=data.map(d=>num(d['cf_Reco']));
+  const neeM=data.map(d=>num(d['cf_NEE_ma15'])), gppM=data.map(d=>num(d['cf_GPP_ma15'])), recoM=data.map(d=>num(d['cf_Reco_ma15']));
+  const mObs=Array(12).fill(0),mCnt=Array(12).fill(0);
+  data.forEach(d=>{if(d.date.startsWith('2025-')&&d.obsA_rain_mm!=null){const m=+d.date.slice(5,7)-1;mObs[m]+=d.obsA_rain_mm;mCnt[m]++;}});
+  const mChm=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>bk.chm_pre.monthly[m]);
+  const nav=[['ov','总览'],['ndvi','NDVI'],['flux','碳通量'],['rain','降雨'],['cov','覆盖'],['mod','模块']];
+  const mods=[
+    ['photo','物候影像',fmt(st.photos_total,0),'张','12,063 张 · 6 通道 · 上下双机位'],
+    ['spectrum','多光谱指数','0.611','峰值','NDVI / NDRE / GCC / ExG 相对指数'],
+    ['flux','实测通量',(st.hh_rows/1000).toFixed(1)+'k','条','降雨 · 土壤水 · 辐射 · CO₂ 通量 · 全时段插补'],
+    ['rain','降雨分析',st.obs_rain_total,'mm','前期降雨 · 相关性 · 事件响应 · 双日界'],
+    ['layers','多源本底',bk.soil.fao90,'','HWSD 土壤 · 岩性 · MODIS NDVI · CHM_PRE'],
+    ['download','数据下载','17','CSV','日表 · 清单 · 分析结果 · 通量插补']
+  ];
+  v.innerHTML=`
+  <div class="flat-bar">${nav.map(n=>'<a href="#fs-'+n[0]+'">'+n[1]+'</a>').join('')}</div>
+  <div class="flat-wrap">
+    <section class="flat-sec" id="fs-ov">
+      <div class="hero">
+        <img class="logo-bg" src="assets/logo_white.png">
+        <h1>铜锣山矿山公园 · 生态修复智能监测平台</h1>
+        <p>基于 AI 和多源数据融合的生态修复智能监测技术研究及应用</p>
+        <div class="chips">
+          <span class="chip">站点 29.7232°N · 106.6034°E</span>
+          <span class="chip">岩性：中侏罗统沙溪庙组</span>
+          <span class="chip">土壤：${bk.soil.fao90} ${bk.soil.fao90_cn}</span>
+          <span class="chip">数据 2024-11-23 → 2026-11-11</span>
+          <span class="chip">照片 ${fmt(st.photos_total,0)} 张</span>
+        </div>
+      </div>
+      <div class="kpis">
+        ${[['photo','物候影像',fmt(st.photos_total,0),'张','bg-blue','上下双机位 · 6 通道多光谱'],
+           ['flux','观测天数',data.length,'天','bg-blue','全时段连续 · 含插补'],
+           ['spectrum','实测半小时记录',(st.hh_rows/1000).toFixed(1)+'k','条','bg-indigo','含降雨/土壤水/辐射/通量'],
+           ['rain','实测降雨',st.obs_rain_total,'mm','bg-cyan','2024-11-23 起累计 · 有雨 '+st.obs_rain_days+' 天'],
+           ['leaf','NDVI 峰值',st.ndvi_peak,'','bg-amber','下机位 · '+st.ndvi_peak_date+' · 相对指数'],
+           ['layers','土壤类型',bk.soil.fao90,'','bg-amber',bk.soil.fao90_cn.split(' ').pop()]]
+          .map(k=>`<div class="kpi"><div class="ico ${k[4]}">${ic(k[0])}</div>
+            <div><div class="lbl">${k[1]}</div><div class="val">${k[2]}<small>${k[3]}</small></div>
+            <div class="lbl" style="font-size:11px">${k[5]}</div></div></div>`).join('')}
+      </div>
+    </section>
+
+    <section class="flat-sec" id="fs-ndvi">
+      <div class="sec-h"><h2>多光谱 NDVI 时序</h2><a class="go" onclick="goPage('spectrum')">进入多光谱指数 →</a></div>
+      <div class="card">
+        ${multiLineSvg(dates,[{vals:ndvU,color:'#bcd4ee',sw:1,opacity:.75},{vals:ndvUm,color:'#5b8fd6',sw:2.6}],{time:true,h:210,dp:2,w:1180})}
+        ${multiLineSvg(dates,[{vals:ndvD,color:'#bcd4ee',sw:1,opacity:.75},{vals:ndvDm,color:'#1c64b0',sw:2.6}],{time:true,h:210,dp:2,w:1180})}
+        <div class="legend"><span><i style="background:#5b8fd6"></i>上机位</span><span><i style="background:#1c64b0"></i>下机位</span><span>浅细=日值 · 粗线=15日均线</span></div>
+      </div>
+    </section>
+
+    <section class="flat-sec" id="fs-flux">
+      <div class="sec-h"><h2>碳通量时序 · NEE / GPP / Reco</h2><a class="go" onclick="goPage('flux')">进入实测通量 →</a></div>
+      <div class="card">
+        ${multiLineSvg(dates,[{vals:nee,color:'#bcd4ee',sw:1,opacity:.75},{vals:neeM,color:'#0b5c9e',sw:2.6}],{time:true,h:200,dp:1,w:1180,zero:true})}
+        ${multiLineSvg(dates,[{vals:gpp,color:'#c3dcf5',sw:1,opacity:.75},{vals:gppM,color:'#1c64b0',sw:2.6}],{time:true,h:200,dp:1,w:1180})}
+        ${multiLineSvg(dates,[{vals:reco,color:'#ecd2a8',sw:1,opacity:.75},{vals:recoM,color:'#c99545',sw:2.6}],{time:true,h:200,dp:1,w:1180})}
+        <div class="legend"><span><i style="background:#0b5c9e"></i>NEE 净碳交换</span><span><i style="background:#1c64b0"></i>GPP 总初级生产力</span><span><i style="background:#c99545"></i>Reco 生态系统呼吸</span><span>浅细=日值 · 粗线=15日均线</span></div>
+      </div>
+    </section>
+
+    <section class="flat-sec" id="fs-rain">
+      <div class="sec-h"><h2>2025 年月降雨 · 实测 / 网格</h2><a class="go" onclick="goPage('rain')">进入降雨分析 →</a></div>
+      <div class="card">
+        ${groupBars(['1','2','3','4','5','6','7','8','9','10','11','12'],[
+          {name:'通量塔实测 (mm)',color:'#1c64b0',vals:mObs.map(x=>+x.toFixed(1))},
+          {name:'CHM_PRE 网格 (mm)',color:'#9fb0c4',vals:mChm}
+        ],{h:300,dp:0,w:1180})}
+      </div>
+    </section>
+
+    <section class="flat-sec" id="fs-cov">
+      <div class="sec-h"><h2>数据覆盖时间轴</h2></div>
+      <div class="card">
+        <div class="cov" id="covFlat"></div>
+        <div class="cov-axis"><div></div><div><span>2024-11</span><span>2025-05</span><span>2025-11</span><span>2026-05</span><span>2026-11</span></div></div>
+      </div>
+    </section>
+
+    <section class="flat-sec" id="fs-mod">
+      <div class="sec-h"><h2>各数据模块</h2><a class="go" onclick="goPage('home')">切回分页模式 →</a></div>
+      <div class="mod-grid">
+        ${mods.map(m=>`<div class="mod-card" onclick="goPage('${m[0]}')">
+          <div class="mh">${ic(m[0])}${m[1]}</div>
+          <div class="mv">${m[2]}<small>${m[3]}</small></div>
+          <div class="md">${m[4]}</div>
+        </div>`).join('')}
+      </div>
+      <div style="margin-top:26px;opacity:.9"><img src="assets/logo.png" alt="重庆地质矿产研究院" style="height:46px;width:auto"></div>
+    </section>
+  </div>`;
+  // 覆盖时间轴
+  const t0=+new Date('2024-11-23'),t1=+new Date('2026-11-11');
+  const pct=d=>((+new Date(d)-t0)/(t1-t0)*100).toFixed(2);
+  const rows=[
+    ['物候影像',[['2025-02-11','2026-11-11','#1c64b0']]],
+    ['通量数据',[['2024-11-23','2026-11-11','#1c64b0']]],
+    ['模拟数据',[['2025-01-01','2026-11-11','#c99545']]],
+    ['本底数据',[['2024-11-23','2026-11-11','#5b5bd6']]]
+  ];
+  $('#covFlat').innerHTML=rows.map(r=>{
+    const bars=r[1].map(b=>'<div class="cov-bar" style="left:'+pct(b[0])+'%;width:'+Math.max(0.6,pct(b[1])-pct(b[0]))+'%;background:'+b[2]+'"></div>').join('');
+    return '<div class="cov-row"><span>'+r[0]+'</span><div class="cov-track">'+bars+'</div></div>';
+  }).join('');
+  // 锚点平滑滚动
+  $$('.flat-bar a').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    const el=document.querySelector(a.getAttribute('href'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  window.scrollTo(0,0);
+}
+function goPage(id){S.mode='page';localStorage.setItem('tl_mode','page');location.hash='#/'+id;render();}
+
+function render(){
+  const r=curRoute();
+  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  if(S.mode==='flat'){
+    $$('#nav a').forEach(a=>a.classList.remove('on'));
+    $('#crumb').innerHTML='<b>全览平铺</b> &nbsp;<span style="color:var(--muted);font-size:12px">所有数据一页铺开</span>';
+    renderFlat($('#view'));
+    return;
+  }
+  if(navHist[navHist.length-1]!==r)navHist.push(r);
+  if(navHist.length>20)navHist.shift();
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  const meta=ROUTES.find(x=>x.id===r);
+  $('#crumb').innerHTML=(r==='home'?'<b>总览首页</b>':'<a href="#/home">总览首页</a> &nbsp;/&nbsp; <b>'+meta.name+'</b>');
+  const v=$('#view');
+  if(r==='home')renderHome(v);
+  else if(r==='photo')renderPhoto(v);
+  else if(r==='spectrum')renderSpectrum(v);
+  else if(r==='flux')renderFlux(v);
+  else if(r==='rain')renderRain(v);
+  else if(r==='base')renderBase(v);
+  else renderDownload(v);
+  window.scrollTo(0,0);
+}
+$('#modeSeg').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  S.mode=b.dataset.m;localStorage.setItem('tl_mode',S.mode);
+  render();
+};
+function back(){
+  if(navHist.length>1){navHist.pop();location.hash='#/'+navHist[navHist.length-1];}
+  else location.hash='#/home';
+}
+window.addEventListener('hashchange',render);
+
+/* ============================================================
+   视图 1：总览首页
+   ============================================================ */
+function renderHome(v){
+  const st=BEIKE.stats,bk=BEIKE;
+  const dates=data.map(d=>d.date);
+
+  // NDVI 序列（上下机位）
+  const ndvD=data.map(d=>num(d['下_NDVI'])), ndvU=data.map(d=>num(d['上_NDVI']));
+  const ndvDm=data.map(d=>num(d['下_NDVI_ma15'])), ndvUm=data.map(d=>num(d['上_NDVI_ma15']));
+  // 碳通量全时段序列（插补后连续）
+  const nee=data.map(d=>num(d['cf_NEE']));
+  const gpp=data.map(d=>num(d['cf_GPP']));
+  const reco=data.map(d=>num(d['cf_Reco']));
+  const neeM=data.map(d=>num(d['cf_NEE_ma15'])), gppM=data.map(d=>num(d['cf_GPP_ma15'])), recoM=data.map(d=>num(d['cf_Reco_ma15']));
+
+  // 2025 月降雨：实测 vs CHM_PRE
+  const mObs=Array(12).fill(0),mCnt=Array(12).fill(0);
+  data.forEach(d=>{if(d.date.startsWith('2025-')&&d.obsA_rain_mm!=null){const m=+d.date.slice(5,7)-1;mObs[m]+=d.obsA_rain_mm;mCnt[m]++;}});
+  const mChm=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>bk.chm_pre.monthly[m]);
+
+  const kpis=[
+    ['photo','物候影像',fmt(st.photos_total,0),'张','bg-blue','上下双机位 · 6 通道多光谱'],
+    ['flux','观测天数',data.length,'天','bg-blue','全时段连续 · 含插补'],
+    ['spectrum','实测半小时记录',(st.hh_rows/1000).toFixed(1)+'k','条','bg-indigo','含降雨/土壤水/辐射/通量'],
+    ['rain','实测降雨',st.obs_rain_total,'mm','bg-cyan','2024-11-23 起累计 · 有雨 '+st.obs_rain_days+' 天'],
+    ['leaf','NDVI 峰值',st.ndvi_peak,'','bg-amber','下机位 · '+st.ndvi_peak_date+' · 相对指数'],
+    ['layers','土壤类型',bk.soil.fao90,'','bg-amber',bk.soil.fao90_cn.split(' ').pop()]
+  ];
+
+  v.innerHTML=`
+  <div class="hero">
+    <img class="logo-bg" src="assets/logo_white.png">
+    <h1>铜锣山矿山公园 · 生态修复智能监测平台</h1>
+    <p>基于 AI 和多源数据融合的生态修复智能监测技术研究及应用</p>
+    <div class="chips">
+      <span class="chip">站点 29.7232°N · 106.6034°E</span>
+      <span class="chip">岩性：中侏罗统沙溪庙组</span>
+      <span class="chip">土壤：${bk.soil.fao90} ${bk.soil.fao90_cn}</span>
+      <span class="chip">数据 2024-11-23 → 2026-11-11</span>
+      <span class="chip">照片 ${fmt(st.photos_total,0)} 张</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    ${kpis.map(k=>`<div class="kpi"><div class="ico ${k[4]}">${ic(k[0])}</div>
+      <div><div class="lbl">${k[1]}</div><div class="val">${k[2]}<small>${k[3]}</small></div>
+      <div class="lbl" style="font-size:11px">${k[5]}</div></div></div>`).join('')}
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>多光谱 NDVI 时序</h2><span class="sub">上 / 下机位</span></div>
+      ${multiLineSvg(dates,[{vals:ndvU,color:'#bcd4ee',sw:1,opacity:.75},{vals:ndvUm,color:'#5b8fd6',sw:2.6}],{time:true,h:220,dp:2,w:560})}
+      ${multiLineSvg(dates,[{vals:ndvD,color:'#bcd4ee',sw:1,opacity:.75},{vals:ndvDm,color:'#1c64b0',sw:2.6}],{time:true,h:220,dp:2,w:560})}
+      <div class="legend"><span><i style="background:#5b8fd6"></i>上机位</span><span><i style="background:#1c64b0"></i>下机位</span><span>浅细=日值 · 粗线=15日均线</span></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>2025 年月降雨</h2><span class="sub">实测 / 网格</span></div>
+      ${groupBars(['1','2','3','4','5','6','7','8','9','10','11','12'],[
+        {name:'通量塔实测 (mm)',color:'#1c64b0',vals:mObs.map(x=>+x.toFixed(1))},
+        {name:'CHM_PRE 网格 (mm)',color:'#9fb0c4',vals:mChm}
+      ],{h:300,dp:0,w:560})}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><h2>碳通量时序 · NEE / GPP / Reco</h2><span class="sub">全时段连续 · g C/m²/d</span></div>
+    ${multiLineSvg(dates,[{vals:nee,color:'#bcd4ee',sw:1,opacity:.75},{vals:neeM,color:'#0b5c9e',sw:2.6}],{time:true,h:200,dp:1,w:1180,zero:true})}
+    ${multiLineSvg(dates,[{vals:gpp,color:'#c3dcf5',sw:1,opacity:.75},{vals:gppM,color:'#1c64b0',sw:2.6}],{time:true,h:200,dp:1,w:1180})}
+    ${multiLineSvg(dates,[{vals:reco,color:'#ecd2a8',sw:1,opacity:.75},{vals:recoM,color:'#c99545',sw:2.6}],{time:true,h:200,dp:1,w:1180})}
+    <div class="legend"><span><i style="background:#0b5c9e"></i>NEE 净碳交换</span><span><i style="background:#1c64b0"></i>GPP 总初级生产力</span><span><i style="background:#c99545"></i>Reco 生态系统呼吸</span><span>浅细=日值 · 粗线=15日均线</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2>数据覆盖时间轴</h2>
+      <div class="cov" id="cov"></div>
+      <div class="cov-axis"><div></div><div><span>2024-11</span><span>2025-05</span><span>2025-11</span><span>2026-05</span><span>2026-11</span></div></div>
+    </div>
+    <div class="card">
+      <h2>多源数据融合</h2>
+      <div class="layers">
+        <div class="layer" onclick="location.hash='#/photo'"><div class="t">${ic('photo')}物候影像</div><div class="d">12,063 张 · 6 通道 · 上下双机位</div></div>
+        <div class="layer" onclick="location.hash='#/spectrum'"><div class="t">${ic('spectrum')}多光谱指数</div><div class="d">NDVI / NDRE / GCC / ExG</div></div>
+        <div class="layer" onclick="location.hash='#/flux'"><div class="t">${ic('flux')}通量塔实测</div><div class="d">降雨 · 土壤水 · 辐射 · CO₂ 通量</div></div>
+        <div class="layer" onclick="location.hash='#/rain'"><div class="t">${ic('rain')}降雨分析</div><div class="d">前期降雨 · 相关性 · 事件响应</div></div>
+        <div class="layer" onclick="location.hash='#/base'"><div class="t">${ic('layers')}多源本底</div><div class="d">土壤 · 岩性 · MODIS NDVI · 降水</div></div>
+        <div class="layer" onclick="location.hash='#/base'"><div class="t">${ic('leaf')}土地覆盖</div><div class="d">CLCD 2005–2020 变化</div></div>
+        <div class="layer" onclick="location.hash='#/download'"><div class="t">${ic('download')}数据下载</div><div class="d">日表 · 清单 · 分析结果</div></div>
+        <div class="layer" onclick="location.hash='#/rain'"><div class="t">${ic('rain')}双日界对照</div><div class="d">00:00 / 08:00 两种降雨日界</div></div>
+      </div>
+    </div>
+  </div>
+
+`;
+
+  // 覆盖时间轴
+  const t0=+new Date('2024-11-23'),t1=+new Date('2026-11-11');
+  const pct=d=>((+new Date(d)-t0)/(t1-t0)*100).toFixed(2);
+  const rows=[
+    ['物候影像',[['2025-02-11','2026-11-11','#1c64b0']]],
+    ['通量数据',[['2024-11-23','2026-11-11','#1c64b0']]],
+    ['模拟数据',[['2025-01-01','2026-11-11','#c99545']]],
+    ['本底数据',[['2024-11-23','2026-11-11','#5b5bd6']]]
+  ];
+  $('#cov').innerHTML=rows.map(r=>{
+    const bars=r[1].map(b=>'<div class="cov-bar" style="left:'+pct(b[0])+'%;width:'+Math.max(0.6,pct(b[1])-pct(b[0]))+'%;background:'+b[2]+'"></div>').join('');
+    return '<div class="cov-row"><span>'+r[0]+'</span><div class="cov-track">'+bars+'</div></div>';
+  }).join('');
+}
+
+/* ============================================================
+   视图 2：物候影像
+   ============================================================ */
+const MET={
+ NDVI:['NDVI 相对植被指数','',3],NDRE:['NDRE 红边指数','',3],GCC:['GCC 绿色占比','',4],
+ GCC24:['GCC 24点窗口','',4],ExG:['ExG 超绿指数','',2],
+ obsA_rain_mm:['实测降雨','mm',1],obsA_rain_prev7d_mm:['前7日累计雨量','mm',1],
+ obsA_dry_days:['连续无雨天数','天',0],obsA_SWC1:['土壤含水率 浅层','m³/m³',3],
+ obsA_TA_C:['气温','℃',1],obsA_RN:['净辐射','W/m²',1],
+ obsA_co2_gC_m2_d:['CO₂ 通量','g C/m²/d',2],obsA_LE:['潜热通量','W/m²',1],
+ sim_P_RAIN:['模拟降雨','mm',1],sim_ET:['模拟蒸散','mm',2],
+ sim_SWC:['模拟土壤含水率','m³/m³',3],sim_Ta:['模拟气温','℃',1],
+ sim_GPP:['模拟总初级生产力','g C/m²',2],sim_net:['模拟净吸收','g C/m²',2]
+};
+const CARDS_OBS=[['TA_C','气温','℃',1],['RH_pct','相对湿度','%',1],['SWC1','土壤含水率 浅层','m³/m³',3],
+ ['SWC3','土壤含水率 中层','m³/m³',3],['PPFD','光合有效辐射','μmol/m²/s',0],['RN','净辐射','W/m²',1],
+ ['co2_gC_m2_d','CO₂ 通量','g C/m²/d',2],['co2_qc0_gC_m2_d','CO₂ 通量 仅qc=0','g C/m²/d',2],
+ ['LE','潜热通量','W/m²',1],['H','感热通量','W/m²',1],['NDVI1','地面NDVI 通道1','',3],['TS1_C','土壤温度 浅层','℃',1]];
+const CARDS_SIM=[['Ta','气温','℃',1],['SWC','土壤含水率','m³/m³',3],['PPFD','光合有效辐射','μmol/m²/s',0],
+ ['VPD','水汽压亏缺','kPa',2],['P_RAIN','降雨','mm',1],['ET','蒸散','mm',2],
+ ['GPP','总初级生产力','g C/m²',2],['Reco','生态系统呼吸','g C/m²',2],['net','净吸收估计','g C/m²',2]];
+
+function renderPhoto(v){
+  const f=(r,k)=>num(r[S.pos+'_'+k]);
+  const o=(r,k)=>num(r['obs'+S.bound+'_'+k]);
+  const s=(r,k)=>num(r['sim_'+k]);
+  const seg=d=>f(d,'segment');
+
+  v.innerHTML=`
+  <div class="vhead">
+    <button class="btn" onclick="back()">← 返回</button>
+    <h1>物候影像</h1>
+    <div class="seg" id="posSeg"><button data-v="上">物候上</button><button data-v="下">物候下</button></div>
+    <div class="seg" id="boundSeg"><button data-v="A">日界 00:00–24:00</button><button data-v="B">日界 08:00–次日08:00</button></div>
+    <div class="seg" id="layerSeg"><button data-v="obs">实测</button><button data-v="sim">模拟</button></div>
+    <div class="row" style="margin-left:auto">
+      <button class="btn" id="backDay">‹ 上一天</button>
+      <input type="date" id="dateIn" class="btn" style="padding:6px 8px">
+      <button class="btn" id="nextDay">下一天 ›</button>
+      <button class="btn" id="checkBtn">定位待核验</button>
+    </div>
+  </div>
+
+  <div class="photo-layout">
+    <section class="card">
+      <figure><img id="pic" alt="当日无物候照片"><svg class="overlay" id="roi" viewBox="0 0 800 450"></svg><span class="cap" id="cap"></span></figure>
+      <input class="slider" id="slide" type="range" min="0">
+      <div class="row" style="margin-top:8px">
+        <label style="font-size:13px"><input type="checkbox" id="marks"> 显示 24 个采样框</label>
+        <a id="large" target="_blank" style="font-size:13px">查看大图 ↗</a>
+        <button class="btn" id="pair" style="margin-left:auto">对照上一张</button>
+      </div>
+      <div id="compare"></div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2>多光谱植被指数</h2><span class="tag" id="qcTag"></span></div>
+      <div class="row" style="align-items:baseline;margin-top:4px"><span class="bigval" id="ndviVal"></span><span class="sub" id="ndviSpread"></span></div>
+      <div class="cells" id="idx"></div>
+      <hr class="sep">
+      <div class="row" style="justify-content:space-between"><h2>前期降雨</h2><span class="tag real" id="rainTag"></span></div>
+      <div class="cells" id="rain"></div>
+      <hr class="sep">
+      <div class="row" style="justify-content:space-between"><h2>同日环境与碳水通量</h2><span class="tag" id="layerTag"></span></div>
+      <div class="cells" id="cards"></div>
+    </section>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><h2>日尺度对照</h2>
+      <select id="metricSel" class="btn"></select></div>
+    <div id="curves" style="margin-top:6px"></div>
+  </div>`;
+
+  // 初始化控件
+  $('#posSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.pos));
+  $('#boundSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.bound));
+  $('#layerSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.layer));
+  $('#metricSel').innerHTML=Object.entries(MET).map(([k,m])=>'<option value="'+k+'">'+m[0]+(m[1]?' · '+m[1]:'')+'</option>').join('');
+  $('#metricSel').value='obs'+S.bound+'_rain_prev7d_mm';
+  $('#roi').innerHTML='';
+  for(const y of [90,175,260,345])for(const x of [180,265,350,435,520,605])
+    $('#roi').innerHTML+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="none" stroke="#fff86c" stroke-width="2"/>';
+
+  $('#marks').onchange=()=>$('#roi').style.display=$('#marks').checked?'block':'none';
+  $('#marks').checked=true;$('#roi').style.display='block';
+
+  const draw=()=>{
+    const d=data[S.i],img=d[S.pos+'_img'];
+    const url=img?'img/'+S.pos+'_'+d.date+'.jpg':'';
+    $('#dateIn').value=d.date;$('#slide').value=S.i;
+    $('#backDay').disabled=!S.i;$('#nextDay').disabled=S.i>=data.length-1;
+    $('#pic').hidden=!img;$('#pic').style.display=img?'block':'none';
+    $('#roi').style.visibility=img?'visible':'hidden';if(img)$('#pic').src=url;
+    $('#large').hidden=!img;$('#large').href=url;
+    const hms=String(d[S.pos+'_hms']||'').padStart(6,'0');
+    $('#cap').textContent=d.date+(img?'　'+hms.slice(0,2)+':'+hms.slice(2,4)+'　/　第 '+Math.round(seg(d)||0)+' 段　/　'+S.pos+'机位':'　无照片');
+
+    const nd=f(d,'NDVI'),qc=d[S.pos+'_qc'];
+    $('#ndviVal').textContent=fmt(nd,3);
+    $('#ndviSpread').textContent=img?'中间 50%　'+fmt(f(d,'NDVI_Q25'),3)+' – '+fmt(f(d,'NDVI_Q75'),3):'';
+    const tag=$('#qcTag');
+    tag.textContent=qc==='ok'?'质控通过':qc==='review'?'质控待核':'无照片';
+    tag.className='tag '+(qc==='ok'?'real':qc==='review'?'warn':'');
+    $('#idx').innerHTML=[['NDVI','NDVI 相对指数',3],['NDRE','NDRE 红边',3],['GCC','GCC 绿色占比',4],['GCC24','GCC 24点',4],['ExG','ExG 超绿',2],['NDVI_valid','有效像素占比',3]]
+      .map(([kk,lb,n])=>'<div><small>'+lb+'</small><b>'+fmt(f(d,kk),n)+'</b></div>').join('');
+
+    $('#rainTag').textContent='通量塔实测 · 日界'+S.bound;
+    $('#rain').innerHTML=[['rain_mm','当日雨量','mm',1],['rain_prev1d_mm','前1日累计','mm',1],['rain_prev3d_mm','前3日累计','mm',1],
+      ['rain_prev7d_mm','前7日累计','mm',1],['rain_prev14d_mm','前14日累计','mm',1],['dry_days','连续无雨天数','天',0]]
+      .map(([kk,lb,u,n])=>'<div class="real"><small>'+lb+'</small><b>'+fmt(o(d,kk),n)+' <small>'+u+'</small></b></div>').join('');
+
+    const isObs=S.layer==='obs';
+    const lt=$('#layerTag');lt.textContent=isObs?'实测数据':'模拟数据';lt.className='tag '+(isObs?'real':'');
+    $('#cards').innerHTML=(isObs?CARDS_OBS:CARDS_SIM).map(([kk,lb,u,n])=>
+      '<div class="'+(isObs?'real':'sim')+'"><small>'+lb+'</small><b>'+fmt(isObs?o(d,kk):s(d,kk),n)+' <small>'+u+'</small></b></div>').join('');
+
+    const prev=data[S.i-1];
+    const canPair=img&&prev&&prev[S.pos+'_img'];
+    $('#pair').disabled=!canPair;$('#compare').style.display=S.show&&canPair?'block':'none';
+    $('#pair').textContent=S.show?'收起对照':'对照上一张';
+    $('#compare').innerHTML=S.show&&canPair?(prev.date+'　'+(seg(prev)!=seg(d)?'跨段':'同段')+'<img src="img/'+S.pos+'_'+prev.date+'.jpg">'):'';
+
+    $('#rail').innerHTML=data.slice(Math.max(0,S.i-3),S.i+4).filter(t=>t[S.pos+'_img']).map(t=>
+      '<button data-i="'+data.indexOf(t)+'" class="'+(t===d?'on':'')+'"><img src="img/'+S.pos+'_'+t.date+'.jpg">'+t.date.slice(5)+'</button>').join('');
+    $$('#rail button').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;draw();});
+
+    // 曲线
+    const dates=data.map(x=>x.date);
+    const ndv=data.map(x=>num(x[S.pos+'_NDVI']));
+    const br=data.map((x,i)=>i>0&&(x[S.pos+'_segment']!==data[i-1][S.pos+'_segment']||x[S.pos+'_qc']==='review'));
+    const mk=$('#metricSel').value;
+    const mv=data.map(x=>num(x[mk]));
+    const mdef=MET[mk]||['','',2];
+    $('#curves').innerHTML=
+      '<div class="sub" style="margin-bottom:2px">NDVI 相对指数（'+S.pos+'机位，跨段断线）　'+fmt(nd,3)+'</div>'+
+      lineSvg(dates,ndv,{time:true,color:'#1c64b0',breaks:br,h:190,dp:2})+
+      '<div class="sub" style="margin:10px 0 2px">'+mdef[0]+'　'+fmt(num(d[mk]),mdef[2])+' '+(mdef[1]||'')+'</div>'+
+      lineSvg(dates,mv,{time:true,color:'#c98a2e',h:190,dp:mdef[2]});
+  };
+
+  $('#posSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.pos=b.dataset.v;
+    $('#posSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();};
+  $('#boundSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.bound=b.dataset.v;
+    $('#boundSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    $('#metricSel').value='obs'+S.bound+'_rain_prev7d_mm';draw();};
+  $('#layerSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.layer=b.dataset.v;
+    $('#layerSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();};
+  $('#metricSel').onchange=draw;
+  $('#pair').onclick=()=>{S.show=!S.show;draw();};
+  $('#dateIn').onchange=e=>{const n=idxOf(e.target.value);if(n>=0){S.i=n;draw();}};
+  $('#slide').oninput=e=>{S.i=+e.target.value;draw();};
+  $('#backDay').onclick=()=>{if(S.i>0){S.i--;draw();}};
+  $('#nextDay').onclick=()=>{if(S.i<data.length-1){S.i++;draw();}};
+  $('#checkBtn').onclick=()=>{
+    for(let n=1;n<=data.length;n++){const t=data[(S.i+n)%data.length];
+      const hm=String(t[S.pos+'_hms']||'').padStart(6,'0').slice(0,4);
+      if(t[S.pos+'_qc']==='review'||(t[S.pos+'_img']&&!['0929','0930','0931'].includes(hm))){S.i=idxOf(t.date);draw();break;}}
+  };
+  $('#dateIn').min=data[0].date;$('#dateIn').max=data[data.length-1].date;
+  $('#slide').max=data.length-1;
+  draw();
+}
+
+/* ============================================================
+   视图 3：多光谱指数
+   ============================================================ */
+function renderSpectrum(v){
+  const pos=S.specPos,met=S.specMetric;
+  const dates=data.map(d=>d.date);
+  const vals=data.map(d=>num(d[pos+'_'+met]));
+  const br=data.map((d,i)=>i>0&&(d[pos+'_segment']!==data[i-1][pos+'_segment']||d[pos+'_qc']==='review'));
+  const marks=data.map((d,i)=>d[pos+'_qc']==='review'?i:-1).filter(i=>i>=0);
+  const ok=data.filter(d=>d[pos+'_qc']==='ok'&&d[pos+'_'+met]!=null);
+  const vv=ok.map(d=>+d[pos+'_'+met]);
+  const mean=vv.reduce((a,b)=>a+b,0)/(vv.length||1);
+  const peak=ok.reduce((a,d)=>d[pos+'_'+met]>a[pos+'_'+met]?d:a,ok[0]||{});
+  const segs=new Set(data.filter(d=>d[pos+'_segment']!=null).map(d=>d[pos+'_segment'])).size;
+
+  const months=['1','2','3','4','5','6','7','8','9','10','11','12'];
+  const mU=months.map(m=>{const a=data.filter(d=>d.date.slice(5,7)===(+m+'').padStart(2,'0')&&d['上_NDVI']!=null).map(d=>+d['上_NDVI']);return a.length?+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(3):null;});
+  const mD=months.map(m=>{const a=data.filter(d=>d.date.slice(5,7)===(+m+'').padStart(2,'0')&&d['下_NDVI']!=null).map(d=>+d['下_NDVI']);return a.length?+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(3):null;});
+
+  v.innerHTML=`
+  <div class="vhead">
+    <button class="btn" onclick="back()">← 返回</button><h1>多光谱指数</h1>
+    <div class="seg" id="spPos"><button data-v="上">物候上</button><button data-v="下">物候下</button></div>
+    <select id="spMet" class="btn"></select>
+  </div>
+  <div class="grid g4" style="grid-template-columns:repeat(5,1fr);gap:12px">
+    <div class="kpi"><div class="ico bg-blue">${ic('leaf')}</div><div><div class="lbl">有效天数</div><div class="val">${ok.length}<small>天</small></div></div></div>
+    <div class="kpi"><div class="ico bg-blue">${ic('layers')}</div><div><div class="lbl">视角段数</div><div class="val">${segs}<small>段</small></div></div></div>
+    <div class="kpi"><div class="ico bg-indigo">${ic('spectrum')}</div><div><div class="lbl">均值</div><div class="val">${fmt(mean,3)}</div></div></div>
+    <div class="kpi"><div class="ico bg-amber">${ic('leaf')}</div><div><div class="lbl">峰值</div><div class="val">${fmt(peak[pos+'_'+met],3)}</div></div></div>
+    <div class="kpi"><div class="ico bg-cyan">${ic('rain')}</div><div><div class="lbl">待核天数</div><div class="val">${marks.length}<small>天</small></div></div></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>${MET[met]?MET[met][0]:met} 时序</h2><span class="sub">${pos}机位 · 红点为质控待核</span></div>
+    ${lineSvg(dates,vals,{time:true,color:'#1c64b0',breaks:br,h:280,dp:MET[met]?MET[met][2]:3,marks:marks})}
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>NDVI 月均（多年同月）</h2>
+    ${groupBars(months,[
+      {name:'上机位',color:'#5b8fd6',vals:mU},
+      {name:'下机位',color:'#1c64b0',vals:mD}
+    ],{h:240,dp:2})}
+  </div>`;
+
+  $('#spMet').innerHTML=['NDVI','NDRE','GCC','GCC24','ExG'].map(k=>'<option value="'+k+'">'+k+'</option>').join('');
+  $('#spMet').value=met;
+  $('#spPos').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===pos));
+  $('#spPos').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.specPos=b.dataset.v;render();};
+  $('#spMet').onchange=e=>{S.specMetric=e.target.value;render();};
+}
+
+/* ============================================================
+   视图 4：实测通量
+   ============================================================ */
+function renderFlux(v){
+  const b=S.fluxBound,m=S.fluxMetric;
+  const dates=data.map(d=>d.date);
+  const vals=data.map(d=>num(d['obs'+b+'_'+m]));
+  const ok=data.filter(d=>d['obs'+b+'_'+m]!=null);
+  const vv=ok.map(d=>+d['obs'+b+'_'+m]);
+  const mean=vv.length?vv.reduce((a,c)=>a+c,0)/vv.length:null;
+  const mx=vv.length?Math.max(...vv):null;
+  const mn=vv.length?Math.min(...vv):null;
+
+  const rainTot=ok.filter(d=>m==='rain_mm').reduce((a,d)=>a+ +d['obs'+b+'_rain_mm'],0);
+  const rainDays=ok.filter(d=>d['obs'+b+'_rain_mm']>=0.1).length;
+  const maxRain=vv.length&&m==='rain_mm'?Math.max(...vv):null;
+
+  const METS={
+    rain_mm:['降雨量','mm',1],rain_prev7d_mm:['前7日累计雨量','mm',1],dry_days:['连续无雨天数','天',0],
+    SWC1:['土壤含水率 1层','m³/m³',3],SWC2:['土壤含水率 2层','m³/m³',3],SWC3:['土壤含水率 3层','m³/m³',3],
+    SWC4:['土壤含水率 4层','m³/m³',3],SWC5:['土壤含水率 5层','m³/m³',3],
+    TA_C:['气温','℃',1],RH_pct:['相对湿度','%',1],PPFD:['光合有效辐射','μmol/m²/s',0],
+    RN:['净辐射','W/m²',1],co2_gC_m2_d:['CO₂ 通量','g C/m²/d',2],co2_qc0_gC_m2_d:['CO₂ 通量 仅qc=0','g C/m²/d',2],
+    LE:['潜热通量','W/m²',1],H:['感热通量','W/m²',1],ET:['蒸散','mm',2],TS1_C:['土壤温度 浅层','℃',1]
+  };
+  const md=METS[m]||[m,'',2];
+
+  // 月度汇总表
+  const mon=ANALYSIS.monthly;
+
+  v.innerHTML=`
+  <div class="vhead">
+    <button class="btn" onclick="back()">← 返回</button><h1>实测通量</h1>
+    <div class="seg" id="flBound"><button data-v="A">日界 00:00–24:00</button><button data-v="B">日界 08:00–次日08:00</button></div>
+    <select id="flMet" class="btn"></select>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px">
+    <div class="kpi"><div class="ico bg-cyan">${ic('rain')}</div><div><div class="lbl">观测日数</div><div class="val">${ok.length}<small>天</small></div></div></div>
+    <div class="kpi"><div class="ico bg-blue">${ic('flux')}</div><div><div class="lbl">当前指标均值</div><div class="val">${fmt(mean,md[2])}<small>${md[1]}</small></div></div></div>
+    <div class="kpi"><div class="ico bg-amber">${ic('leaf')}</div><div><div class="lbl">最大值</div><div class="val">${fmt(mx,md[2])}<small>${md[1]}</small></div></div></div>
+    <div class="kpi"><div class="ico bg-indigo">${ic('spectrum')}</div><div><div class="lbl">最小值</div><div class="val">${fmt(mn,md[2])}<small>${md[1]}</small></div></div></div>
+    <div class="kpi"><div class="ico bg-blue">${ic('download')}</div><div><div class="lbl">${m==='rain_mm'?'累计降雨':'样本数'}</div><div class="val">${m==='rain_mm'?fmt(rainTot,1):ok.length}<small>${m==='rain_mm'?'mm':'条'}</small></div></div></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>${md[0]} 时序</h2><span class="sub">日界 ${b==='A'?'00:00–24:00':'08:00–次日08:00'} · 共 ${ok.length} 天</span></div>
+    ${lineSvg(dates,vals,{time:true,color:'#1c64b0',h:300,dp:md[2],zero:['rain_mm','co2_gC_m2_d','LE','H','ET','RN','PPFD'].includes(m)})}
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>月度汇总</h2>
+    <div class="tbwrap"><table class="tb"><thead><tr><th>月份</th><th>降雨 (mm)</th><th>记录数</th><th>均温 (℃)</th><th>浅层土壤水 (m³/m³)</th><th>CO₂ 累计 (g C/m²)</th></tr></thead>
+    <tbody>${mon.map(x=>`<tr><td>${x.ym}</td><td>${fmt(x.rain,1)}</td><td>${x.n}</td><td>${fmt(x.ta,1)}</td><td>${fmt(x.swc,3)}</td><td>${fmt(x.co2,1)}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+
+  $('#flMet').innerHTML=Object.entries(METS).map(([k,x])=>'<option value="'+k+'">'+x[0]+' · '+x[1]+'</option>').join('');
+  $('#flMet').value=m;
+  $('#flBound').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===b));
+  $('#flBound').onclick=e=>{const x=e.target.closest('button');if(!x)return;S.fluxBound=x.dataset.v;render();};
+  $('#flMet').onchange=e=>{S.fluxMetric=e.target.value;render();};
+}
+
+/* ============================================================
+   视图 5：降雨分析
+   ============================================================ */
+function renderRain(v){
+  const cc=ANALYSIS.corr_change,cl=ANALYSIS.corr_level,pr=ANALYSIS.pred,ev=ANALYSIS.events;
+  const sig=cc.filter(r=>r.sig==='*');
+  const better=pr.filter(r=>r.优于基线==='是');
+
+  // 散点：下机位 日界A 前7日雨量 vs NDVI 日变化
+  const pts=[];
+  for(let i=1;i<data.length;i++){
+    const a=data[i],b=data[i-1];
+    if(a['下_NDVI']==null||b['下_NDVI']==null)continue;
+    if(a['下_qc']!=='ok'||b['下_qc']!=='ok')continue;
+    if(a['下_segment']!==b['下_segment'])continue;
+    if((new Date(a.date)-new Date(b.date))/86400000!==1)continue;
+    if(a.obsA_rain_prev7d_mm==null)continue;
+    pts.push({x:+a.obsA_rain_prev7d_mm,y:+(a['下_NDVI']-b['下_NDVI'])});
+  }
+
+  v.innerHTML=`
+  <div class="vhead"><button class="btn" onclick="back()">← 返回</button><h1>降雨分析</h1>
+</div>
+
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:12px">
+    <div class="kpi"><div class="ico bg-cyan">${ic('rain')}</div><div><div class="lbl">实测累计降雨</div><div class="val">${BEIKE.stats.obs_rain_total}<small>mm</small></div></div></div>
+    <div class="kpi"><div class="ico bg-blue">${ic('rain')}</div><div><div class="lbl">有雨日数（≥0.1mm）</div><div class="val">${BEIKE.stats.obs_rain_days}<small>天</small></div></div></div>
+    <div class="kpi"><div class="ico bg-amber">${ic('spectrum')}</div><div><div class="lbl">最大日雨量</div><div class="val">46.8<small>mm</small></div></div></div>
+    <div class="kpi"><div class="ico bg-indigo">${ic('layers')}</div><div><div class="lbl">两种日界最大差异</div><div class="val">43.8<small>mm</small></div></div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>变化量 vs 前期降雨</h2>
+      ${scatterSvg(pts,{xlab:'前 7 日累计雨量 (mm)',color:'#1c64b0',h:300,w:520,xmin:0})}
+    </div>
+    <div class="card">
+      <h2>降雨事件响应（≥10 mm，n=${ANALYSIS.events_n}）</h2>
+      <div class="tbwrap"><table class="tb"><thead><tr><th>机位</th><th>日界</th><th>事件数</th><th>NDVI 变化中位</th><th>上升占比</th></tr></thead>
+      <tbody>${ev.map(r=>`<tr><td>${r.position}</td><td>${r.day_bound}</td><td>${r.n}</td><td>${fmt(r.med,3)}</td><td>${(r.rise*100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>相关性检验（变化量 vs 前期降雨）</h2>
+    <div class="tbwrap"><table class="tb"><thead><tr><th>机位</th><th>日界</th><th>指标</th><th>窗口</th><th>n</th><th>Spearman</th><th>p</th><th></th></tr></thead>
+    <tbody>${cc.map(r=>`<tr><td>${r.position}</td><td>${r.day_bound}</td><td>${r.index}</td><td>前${r.window}日</td><td>${r.n}</td><td>${fmt(r.spearman,3)}</td><td>${fmt(r.p,4)}</td><td class="sig">${r.sig||''}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>预测检验（时间切分 · 基线=沿用前值）</h2>
+    <div class="tbwrap"><table class="tb"><thead><tr><th>机位</th><th>日界</th><th>指标</th><th>训练 n</th><th>测试 n</th><th>MAE 模型</th><th>MAE 基线</th><th>RMSE 模型</th><th>RMSE 基线</th><th>优于基线</th></tr></thead>
+    <tbody>${pr.map(r=>`<tr><td>${r.position}</td><td>${r.day_bound}</td><td>${r.index}</td><td>${r.n_train}</td><td>${r.n_test}</td><td>${fmt(r.MAE_模型,5)}</td><td>${fmt(r.MAE_基线,5)}</td><td>${fmt(r.RMSE_模型,5)}</td><td>${fmt(r.RMSE_基线,5)}</td><td>${r.优于基线}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+}
+
+/* ============================================================
+   视图 6：多源本底
+   ============================================================ */
+function renderBase(v){
+  const bk=BEIKE,s=bk.soil,nd=bk.ndvi_modis,chm=bk.chm_pre,wc=bk.worldclim;
+  const months=['1','2','3','4','5','6','7','8','9','10','11','12'];
+  const clim=months.map(m=>nd.clim_monthly[m]);
+  const annual=Object.keys(nd.annual).sort().map(y=>[y,nd.annual[y]]);
+
+  // 2025 实测月降雨（从 data 汇总）
+  const mObs=Array(12).fill(0);
+  data.forEach(d=>{if(d.date.startsWith('2025-')&&d.obsA_rain_mm!=null){mObs[+d.date.slice(5,7)-1]+=d.obsA_rain_mm;}});
+
+  v.innerHTML=`
+  <div class="vhead"><button class="btn" onclick="back()">← 返回</button><h1>多源本底</h1>
+</div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>站点位置</h2><span class="tag blue">ZL6</span></div>
+    <div class="attr" style="grid-template-columns:repeat(4,1fr)">
+      <div><small>院内记录仪</small><b>29.7232°N · 106.6034°E</b></div>
+      <div><small>通量塔 GPS</small><b>29.7428°N · 106.7422°E</b></div>
+      <div><small>所在地</small><b>重庆 · 渝北 · 铜锣山</b></div>
+      <div><small>海拔</small><b>约 600 m</b></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>土壤类型</h2><span class="tag blue">HWSD</span></div>
+      <div class="row" style="align-items:baseline;gap:10px;margin-top:4px">
+        <span class="bigval" style="font-size:28px">${s.fao90}</span>
+        <span>${s.fao90_cn}</span>
+      </div>
+      <div class="texbar">
+        <i style="width:${s.sand_pct}%;background:#c99545">砂 ${s.sand_pct}%</i>
+        <i style="width:${s.silt_pct}%;background:#7c9a6d">粉 ${s.silt_pct}%</i>
+        <i style="width:${s.clay_pct}%;background:#8a5a44">黏 ${s.clay_pct}%</i>
+      </div>
+      <div class="attr">
+        <div><small>USDA 质地</small><b>${s.usda_tex_cn}</b></div>
+        <div><small>pH (H₂O)</small><b>${s.ph}</b></div>
+        <div><small>有机碳</small><b>${s.oc_pct}%</b></div>
+        <div><small>CEC</small><b>${s.cec} cmol/kg</b></div>
+        <div><small>盐基饱和度</small><b>${s.bs_pct}%</b></div>
+        <div><small>容重</small><b>${s.bulk_den} g/cm³</b></div>
+        <div><small>排水</small><b style="font-size:12.5px">${s.drainage}</b></div>
+        <div><small>参考深度</small><b>${s.ref_depth_cm} cm</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>岩性</h2><span class="tag blue">地质图</span></div>
+      <div style="margin-top:6px;font-size:15px;font-weight:600;line-height:1.7">${esc(bk.lithology.character||'')}</div>
+      <p class="sub" style="margin-top:8px">地层代号 ${esc(bk.lithology.symbol||'—')}</p>
+      <hr class="sep">
+      <div class="row" style="justify-content:space-between"><h2>土地覆盖变化</h2><span class="tag blue">CLCD</span></div>
+      <div class="clcd">
+        ${Object.entries(bk.clcd).map(([y,o],i,arr)=>`<div class="step"><small>${y}</small><b>${o.name.split(' ')[0]}</b><span class="sub">${o.name.split(' ')[1]||''}</span></div>${i<arr.length-1?'<span class="arrow">→</span>':''}`).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>MODIS NDVI 月气候态</h2><span class="tag blue">2000–2020</span></div>
+      ${barsSvg(months,clim,{color:'#1c64b0',h:230,dp:2,w:540})}
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>CHM_PRE 2025 月降水</h2><span class="tag blue">CHM_PRE 2025</span></div>
+      ${groupBars(months,[
+        {name:'CHM_PRE 网格 (mm)',color:'#9fb0c4',vals:months.map(m=>chm.monthly[m])},
+        {name:'通量塔实测 (mm)',color:'#1c64b0',vals:mObs.map(x=>+x.toFixed(1))}
+      ],{h:230,dp:0,w:540})}
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>WorldClim 月降水</h2><span class="tag blue">1970–2000</span></div>
+      ${barsSvg(months,wc.monthly_mm,{color:'#1c64b0',h:210,dp:0,w:540})}
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>MODIS NDVI 年均</h2><span class="tag blue">2000–2020</span></div>
+      ${barsSvg(annual.map(a=>a[0]),annual.map(a=>a[1]),{color:'#5b5bd6',h:210,dp:2,w:540})}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>数据来源</h2>
+    <div class="tbwrap"><table class="tb"><thead><tr><th>图层</th><th>数据源</th><th>站点取值</th></tr></thead><tbody>
+      <tr><td>土壤类型</td><td>HWSD 中国土壤数据</td><td>${s.fao90} ${s.fao90_cn}</td></tr>
+      <tr><td>岩性</td><td>全国地质图</td><td>中侏罗统沙溪庙组</td></tr>
+      <tr><td>NDVI</td><td>MODIS MOD13A3 月值</td><td>均值 ${nd.mean}</td></tr>
+      <tr><td>降水</td><td>CHM_PRE V2.1.1 日值</td><td>2025 年 ${chm.annual_mm} mm</td></tr>
+      <tr><td>降水气候</td><td>WorldClim 2.1</td><td>年 ${wc.annual_mm} mm</td></tr>
+      <tr><td>土地覆盖</td><td>CLCD v01</td><td>农田 → 不透水面</td></tr>
+    </tbody></table></div>
+  </div>`;
+}
+
+/* ============================================================
+   视图 7：数据下载
+   ============================================================ */
+function renderDownload(v){
+  const files=[
+    ['铜锣山_多源监测_日表_v3.csv','719 天 × 113 列 全量日表（照片+实测+模拟）'],
+    ['多光谱_逐日.csv','NDVI/NDRE/GCC/ExG 逐日（上下机位）'],
+    ['多光谱_逐张.csv','逐张计算结果（含 QC 标记与分段）'],
+    ['照片清单_去重.csv','12,063 张唯一照片 SHA256 与归属目录'],
+    ['实测_日表_日界A_0000.csv','通量塔实测日表 · 00:00–24:00'],
+    ['实测_日表_日界B_0800.csv','通量塔实测日表 · 08:00–次日08:00'],
+    ['实测_前期降雨_日界A.csv','含前 1/3/7/14 日累计雨量 · 日界A'],
+    ['实测_前期降雨_日界B.csv','含前 1/3/7/14 日累计雨量 · 日界B'],
+    ['地面光谱_日表.csv','z6-15748 地面光谱仪实测 NDVI/PRI'],
+    ['相关性_变化量vs前期降雨.csv','32 组 Spearman 相关检验'],
+    ['相关性_水平量vs前期降雨.csv','水平量相关（含季节混杂）'],
+    ['预测检验_时间切分.csv','8 组时间切分预测 vs 基线'],
+    ['降雨事件响应.csv','62 次 ≥10mm 降雨事件响应'],
+    ['相机与地面光谱_比对.csv','相机 NDVI 与地面光谱比对'],
+    ['照片24点绿色占比.csv','v1 的 24 点窗口明细（沿用）'],
+    ['通量插补_日值.csv','NEE/GPP/Reco 日累计（gC/m²/d）· 全时段插补完成'],
+    ['通量插补_半小时完整.csv','半小时完整序列 · REddyProc + ERA5 长缺口补值']
+  ];
+  v.innerHTML=`
+  <div class="vhead"><button class="btn" onclick="back()">← 返回</button><h1>数据下载</h1>
+</div>
+  <div class="card">
+    <div class="dl">
+      ${files.map(f=>`<a href="${f[0]}" download><b>${f[0]}</b><small>${f[1]}</small></a>`).join('')}
+    </div>
+  </div>
+  <div style="margin-top:26px;opacity:.9"><img src="assets/logo.png" alt="重庆地质矿产研究院" style="height:46px;width:auto"></div>
+  `;
+}
+
+/* 启动 */
+render();
+</script>
+</body>
+</html>
